@@ -2,39 +2,57 @@
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
 /* src/styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
 :root {
-  --neon-green: #00ff9d;
-  --dark-bg: #111111;
-  --sidebar-bg: #161616;
-  --border-color: rgba(255, 255, 255, 0.05);
+  --sidebar-w: 260px;
+  --bg-color: #0b0b0b;
+  --sidebar-bg: #111111;
+  --accent: #00ff9d; /* Jenna template green */
 }
 
 body {
-  background-color: var(--dark-bg);
-  color: #ffffff;
+  background-color: var(--bg-color);
+  color: #fff;
   font-family: 'Inter', sans-serif;
   margin: 0;
 }
 
-.bg-dark-custom { background-color: var(--dark-bg); }
-
-/* Sidebar Styling */
+/* Sidebar structure */
 .sidebar {
-  width: 260px;
+  width: var(--sidebar-w);
   height: 100vh;
   position: fixed;
   background-color: var(--sidebar-bg);
-  border-right: 1px solid var(--border-color);
-  z-index: 1000;
+  border-right: 1px solid rgba(255,255,255,0.05);
 }
 
 .main-content {
-  margin-left: 260px; /* Sidebar එකට ඉඩ තැබීම */
-  padding: 40px;
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
 }
 
-/* Mobile responsive */
-@media (max-width: 991px) {
-  .sidebar { transform: translateX(-100%); width: 0; }
-  .main-content { margin-left: 0; }
+/* Nav Link Styling */
+.nav-link-custom {
+  color: #888;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  transition: 0.4s;
+}
+
+.nav-num {
+  font-size: 0.7rem;
+  margin-right: 15px;
+  color: #444;
+}
+
+.nav-link-custom:hover, .active-nav {
+  color: var(--accent) !important;
+  transform: translateX(8px);
+}
+
+.nav-link-custom:hover .nav-num, .active-nav .nav-num {
+  color: var(--accent);
 }
