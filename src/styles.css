@@ -1,2 +1,28 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.css";
+
+
+/* src/styles.css ඇතුළට */
+:root {
+  --primary-color: #ffc107; /* Amber/Gold color */
+  --bg-dark: #0f172a;      /* Deep dark background */
+  --text-light: #f8fafc;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+}
+
+.text-accent { color: var(--primary-color) !important; }
+.btn-accent { 
+  background-color: var(--primary-color); 
+  color: #000; 
+  font-weight: bold;
+}
+.btn-outline-accent { 
+  border: 1px solid var(--primary-color); 
+  color: var(--primary-color); 
+}
