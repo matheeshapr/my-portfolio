@@ -1,56 +1,49 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500&family=Inter:wght@400;700&display=swap');
 
 :root {
-  --primary-glow: #ffcc00; /* Gold Glow */
-  --bg-dark: #0a0a0a;
-  --card-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --neon-green: #00ff41; /* Classic Matrix/Hacker Green */
+  --dark-bg: #050505;    /* Ultra Dark */
+  --card-bg: #0d0d0d;
+  --border-color: #1a1a1a;
 }
 
 body {
-  background-color: var(--bg-dark);
-  color: white;
-  font-family: 'Poppins', sans-serif;
-  overflow-x: hidden;
+  background-color: var(--dark-bg);
+  color: #e0e0e0;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.02em;
 }
 
-/* Glassmorphism Effect */
-.glass-card {
+/* Coding Font for Headings */
+h1, h2, h3, .brand {
+  font-family: 'Fira Code', monospace;
+  text-transform: uppercase;
+}
+
+/* Neon Glow Effect */
+.neon-text {
+  color: var(--neon-green);
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.neon-border {
+  border: 1px solid var(--neon-green) !important;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+}
+
+/* Terminal Style Card */
+.terminal-card {
   background: var(--card-bg);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  transition: 0.3s ease-in-out;
-}
-
-.glass-card:hover {
-  border-color: var(--primary-glow);
-  transform: translateY(-10px);
-  box-shadow: 0 10px 30px rgba(255, 204, 0, 0.1);
-}
-
-/* Glowing Text */
-.text-glow {
-  text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
-  color: var(--primary-glow);
-}
-
-/* Custom Button */
-.btn-main {
-  background: linear-gradient(45deg, #ffcc00, #ff9900);
-  color: black;
-  border: none;
-  font-weight: 600;
-  padding: 12px 30px;
-  border-radius: 50px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
   transition: 0.3s;
 }
 
-.btn-main:hover {
-  box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
-  transform: scale(1.05);
+.terminal-card:hover {
+  border-color: var(--neon-green);
+  transform: translateY(-5px);
 }
