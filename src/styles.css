@@ -1,49 +1,40 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500&family=Inter:wght@400;700&display=swap');
-
+/* src/styles.css */
 :root {
-  --neon-green: #00ff41; /* Classic Matrix/Hacker Green */
-  --dark-bg: #050505;    /* Ultra Dark */
-  --card-bg: #0d0d0d;
-  --border-color: #1a1a1a;
+  --neon-green: #00ff9d;
+  --dark-bg: #111111;
+  --sidebar-bg: #161616;
+  --border-color: rgba(255, 255, 255, 0.05);
 }
 
 body {
   background-color: var(--dark-bg);
-  color: #e0e0e0;
+  color: #ffffff;
   font-family: 'Inter', sans-serif;
-  letter-spacing: -0.02em;
+  margin: 0;
 }
 
-/* Coding Font for Headings */
-h1, h2, h3, .brand {
-  font-family: 'Fira Code', monospace;
-  text-transform: uppercase;
+.bg-dark-custom { background-color: var(--dark-bg); }
+
+/* Sidebar Styling */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  z-index: 1000;
 }
 
-/* Neon Glow Effect */
-.neon-text {
-  color: var(--neon-green);
-  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+.main-content {
+  margin-left: 260px; /* Sidebar එකට ඉඩ තැබීම */
+  padding: 40px;
 }
 
-.neon-border {
-  border: 1px solid var(--neon-green) !important;
-  box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
-}
-
-/* Terminal Style Card */
-.terminal-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 20px;
-  transition: 0.3s;
-}
-
-.terminal-card:hover {
-  border-color: var(--neon-green);
-  transform: translateY(-5px);
+/* Mobile responsive */
+@media (max-width: 991px) {
+  .sidebar { transform: translateX(-100%); width: 0; }
+  .main-content { margin-left: 0; }
 }

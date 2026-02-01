@@ -1,15 +1,42 @@
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background: rgba(15, 17, 21, 0.8); backdrop-filter: blur(15px); border-bottom: 1px solid var(--glass-border);">
-  <div class="container">
-    <a class="navbar-brand fw-bold" href="#">
-      <span style="color: var(--primary-glow); letter-spacing: 1px;"> <i class="bi bi-terminal"></i> DEV.STUDENT</span>
-    </a>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto px-3">
-        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-      </ul>
-      <button class="btn btn-outline-success rounded-pill px-4" style="color: var(--primary-glow); border-color: var(--primary-glow);">Hire Me</button>
+<div class="d-flex flex-column h-100 p-4">
+  <div class="mb-5">
+    <h3 class="fw-bold text-white">JENNA<span style="color: var(--neon-green);">.</span></h3>
+    <p class="text-secondary small">Software Developer</p>
+  </div>
+
+  <ul class="nav flex-column gap-3">
+    <li class="nav-item">
+      <a class="nav-link p-0 text-secondary d-flex align-items-center" routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        <span class="me-3">01</span> HOME
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link p-0 text-secondary d-flex align-items-center" routerLink="/about" routerLinkActive="active-link">
+        <span class="me-3">02</span> ABOUT
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link p-0 text-secondary d-flex align-items-center" routerLink="/projects" routerLinkActive="active-link">
+        <span class="me-3">03</span> PROJECTS
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link p-0 text-secondary d-flex align-items-center" routerLink="/contact" routerLinkActive="active-link">
+        <span class="me-3">04</span> CONTACT
+      </a>
+    </li>
+  </ul>
+
+  <div class="mt-auto pt-4 border-top border-secondary opacity-25">
+    <div class="d-flex gap-3">
+      <i class="bi bi-github"></i>
+      <i class="bi bi-linkedin"></i>
+      <i class="bi bi-twitter"></i>
     </div>
   </div>
-</nav>
+</div>
+
+<style>
+  .nav-link { transition: 0.3s; font-weight: 500; letter-spacing: 1px; font-size: 0.85rem; }
+  .nav-link:hover, .active-link { color: var(--neon-green) !important; transform: translateX(10px); }
+</style>ෂ්
