@@ -1,58 +1,14 @@
-@import "bootstrap/dist/css/bootstrap.min.css";
-@import "bootstrap-icons/font/bootstrap-icons.css";
-
 /* src/styles.css */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
-
 :root {
-  --sidebar-w: 260px;
-  --bg-color: #0b0b0b;
-  --sidebar-bg: #111111;
-  --accent: #00ff9d; /* Jenna template green */
+  --jenna-blue: #0088ff;
+  --jenna-dark: #020d1a;
 }
 
-body {
-  background-color: var(--bg-color);
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  margin: 0;
-}
-
-/* Sidebar structure */
-.sidebar {
-  width: var(--sidebar-w);
-  height: 100vh;
-  position: fixed;
-  background-color: var(--sidebar-bg);
-  border-right: 1px solid rgba(255,255,255,0.05);
-}
-
-.main-content {
-  margin-left: var(--sidebar-w);
-  min-height: 100vh;
-}
-
-/* Nav Link Styling */
-.nav-link-custom {
-  color: #888;
-  text-decoration: none;
+/* Bootstrap buttons වෙනස් කිරීම */
+.btn-primary {
+  background-color: var(--jenna-blue) !important;
+  border-color: var(--jenna-blue) !important;
+  border-radius: 50px; /* කොන් රවුම් කිරීමට */
+  padding: 10px 30px;
   font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 2px;
-  transition: 0.4s;
-}
-
-.nav-num {
-  font-size: 0.7rem;
-  margin-right: 15px;
-  color: #444;
-}
-
-.nav-link-custom:hover, .active-nav {
-  color: var(--accent) !important;
-  transform: translateX(8px);
-}
-
-.nav-link-custom:hover .nav-num, .active-nav .nav-num {
-  color: var(--accent);
 }
