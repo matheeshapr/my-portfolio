@@ -1,9 +1,19 @@
-<div class="d-flex">
-  <aside class="sidebar d-none d-lg-block">
-    <app-navbar></app-navbar>
-  </aside>
+<app-navbar></app-navbar>
 
-  <main class="main-content flex-grow-1">
-    <router-outlet></router-outlet>
-  </main>
-</div>
+<main>
+  <section id="home">
+    <app-hero></app-hero>
+  </section>
+
+  <section id="about">
+    <app-about></app-about>
+  </section>
+
+  <section id="projects">
+    <app-projects></app-projects>
+  </section>
+
+  <section id="contact">
+    <app-contact></app-contact>
+  </section>
+</main>
