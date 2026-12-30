@@ -1,41 +1,23 @@
-<section id="contact" class="section-padding bg-white">
+<section id="contact" class="contact">
   <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold">Contact Me</h2>
-      <div class="accent-bar"></div>
-      <p class="text-muted mt-3">Feel free to reach out for internships, collaborations, or questions.</p>
-    </div>
-
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <div class="card border-0 shadow-sm p-4 p-md-5 bg-light">
-          <form>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="nameInput" class="form-label fw-semibold">Full Name</label>
-                <input type="text" class="form-control" id="nameInput" placeholder="Your name" required>
-              </div>
-              <div class="col-md-6">
-                <label for="emailInput" class="form-label fw-semibold">Email Address</label>
-                <input type="email" class="form-control" id="emailInput" placeholder="name@example.com" required>
-              </div>
-              <div class="col-12">
-                <label for="subjectInput" class="form-label fw-semibold">Subject</label>
-                <input type="text" class="form-control" id="subjectInput" placeholder="Project inquiry / Internship">
-              </div>
-              <div class="col-12">
-                <label for="messageInput" class="form-label fw-semibold">Message</label>
-                <textarea class="form-control" id="messageInput" rows="4" placeholder="Write your message here..." required></textarea>
-              </div>
-              <div class="col-12 text-end">
-                <button type="submit" class="btn btn-primary btn-lg px-4">
-                  <i class="bi bi-send me-2"></i>Send Message
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
+    <div class="row gy-5 gx-lg-5">
+      <div class="col-lg-5">
+        <h2>Get in touch</h2>
+        <p class="lede">Reach out about internships, collaborations or questions.</p>
+        <p><a [href]="site.github" target="_blank" rel="noopener"><i class="bi bi-github me-2"></i>GitHub</a></p>
+        @if (site.linkedin) { <p><a [href]="site.linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin me-2"></i>LinkedIn</a></p> }
+        @if (site.email) { <p><a href="mailto:{{ site.email }}"><i class="bi bi-envelope me-2"></i>{{ site.email }}</a></p> }
       </div>
+      <form class="col-lg-7" (submit)="send($event)">
+        <div class="row g-3 m-0">
+          <div class="col-md-6"><label class="form-label" for="name">Name</label><input class="form-control" id="name" name="name" required></div>
+          <div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" required></div>
+          <div class="col-12"><label class="form-label" for="subject">Subject</label><input class="form-control" id="subject" name="subject"></div>
+          <div class="col-12"><label class="form-label" for="message">Message</label><textarea class="form-control" id="message" name="message" rows="5" required></textarea></div>
+          <div class="col-12"><button class="btn btn-main" type="submit">Send message</button></div>
+          <p class="col-12 m-0" role="status">{{ status }}</p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
