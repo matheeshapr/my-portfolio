@@ -1,32 +1,23 @@
-<section id="home" class="bg-dark text-white py-5">
-  <div class="container py-5">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-7 text-center text-lg-start">
-        <span class="badge bg-primary bg-opacity-25 text-primary border border-primary px-3 py-2 mb-3">
-          Open for Remote Internships
-        </span>
-        <h1 class="display-4 fw-bold mb-3">
-          Hi, I'm <span class="text-primary">Matheesha Pabasara</span>
-        </h1>
-        <p class="lead text-light opacity-75 mb-4">
-          Computer Engineering &amp; Applied AI student at ICET, Colombo. I build responsive full-stack web applications using Java, Spring Boot, Angular, and Bootstrap.
-        </p>
-        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
-          <a href="#projects" class="btn btn-primary btn-lg px-4">
-            <i class="bi bi-code-slash me-2"></i>View Projects
-          </a>
-          <a href="#contact" class="btn btn-outline-light btn-lg px-4">
-            <i class="bi bi-envelope me-2"></i>Get in Touch
-          </a>
-        </div>
-      </div>
-
-      <div class="col-lg-5 text-center">
-        <div class="bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-circle d-inline-flex align-items-center justify-content-center p-5"
-             style="width: 260px; height: 260px;">
-          <i class="bi bi-laptop display-1 text-primary"></i>
-        </div>
+<section id="home" class="hero">
+  <div class="pin">
+    <div class="stage">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      @for (i of icons; track i.name) {
+        <i class="float {{ i.cls }}" [style.--x]="i.x" [style.top.%]="i.y" [style.--k]="$index % 3 + 1" aria-hidden="true"></i>
+      }
+      <div class="who">
+        <img class="monogram face" [src]="site.photo" alt="Matheesha Rathnayake">
       </div>
     </div>
+    <div class="intro">
+        <p class="status">Open for remote internships</p>
+        <h1><span>Matheesha Rathnayake</span>Full-Stack Developer</h1>
+        <p class="lede">I design and build secure, scalable full-stack applications using Java, Spring Boot, Angular, React and Node.js, with a focus on clean code and reliable REST APIs.</p>
+        <div class="d-flex flex-wrap gap-3 buttons">
+          <a href="#projects" class="btn btn-main">View projects</a>
+          @if (site.resume) { <a class="btn btn-line" [href]="site.resume" download>Download CV</a> }
+        </div>
+    </div>
+    <p class="cue" aria-hidden="true">Scroll <i class="bi bi-chevron-down"></i></p>
   </div>
 </section>
