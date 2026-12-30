@@ -1,54 +1,23 @@
-<section id="about" class="section-padding bg-white">
+<section id="about" class="mist">
   <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold">About Me</h2>
-      <div class="accent-bar"></div>
-    </div>
-
-    <div class="row g-4 align-items-center">
+    <div class="row gy-5 gx-lg-5">
       <div class="col-lg-6">
-        <h4 class="fw-semibold mb-3">Aspiring Full-Stack Developer</h4>
-        <p class="text-muted">
-          I'm pursuing a Higher Diploma in Computer Engineering with Applied Artificial Intelligence at the Institute of Computer Engineering Technology (ICET). I enjoy turning real-world problems into clean, maintainable web applications.
-        </p>
-        <p class="text-muted mb-4">
-          My focus is on building responsive frontends and reliable REST APIs while continuously improving my software testing and version control skills with Git and GitHub.
-        </p>
-
-        <div class="row g-3">
-          <div class="col-sm-6">
-            <div class="p-3 bg-light rounded border">
-              <small class="text-muted d-block">Location</small>
-              <strong>Colombo, Sri Lanka</strong>
-            </div>
-          </div>
-          <div class="col-sm-6">
-            <div class="p-3 bg-light rounded border">
-              <small class="text-muted d-block">Institute</small>
-              <strong>ICET (iCP25/26)</strong>
-            </div>
-          </div>
-        </div>
+        <h2>About me</h2>
+        <p class="lede">I'm pursuing a Higher Diploma in Computer Engineering with Applied Artificial Intelligence at the Institute of Computer Engineering Technology (ICET). I enjoy turning real-world problems into clean, maintainable web applications.</p>
+        <p class="lede">My focus is on responsive frontends and reliable REST APIs, while improving my software testing and version control skills.</p>
+        <dl class="facts">
+          <dt>Location</dt><dd>Colombo, Sri Lanka</dd>
+          <dt>Institute</dt><dd>Institute of Computer Engineering Technology</dd>
+          <dt>Certifications</dt><dd>Software Testing Foundations, Python for Automation, AI for Software Testers, UX Design Portfolio (LinkedIn)</dd>
+        </dl>
       </div>
-
       <div class="col-lg-6">
-        <div class="card border-0 shadow-sm p-4 bg-light">
-          <h5 class="fw-semibold mb-3">Technical Skills</h5>
-          <div class="d-flex flex-wrap gap-2">
-            <span class="badge bg-dark fs-6 fw-normal px-3 py-2">Java</span>
-            <span class="badge bg-dark fs-6 fw-normal px-3 py-2">JavaScript</span>
-            <span class="badge bg-dark fs-6 fw-normal px-3 py-2">TypeScript</span>
-            <span class="badge bg-primary fs-6 fw-normal px-3 py-2">Angular</span>
-            <span class="badge bg-primary fs-6 fw-normal px-3 py-2">Spring Boot</span>
-            <span class="badge bg-primary fs-6 fw-normal px-3 py-2">Bootstrap 5</span>
-            <span class="badge bg-primary fs-6 fw-normal px-3 py-2">Tailwind CSS</span>
-            <span class="badge bg-secondary fs-6 fw-normal px-3 py-2">PostgreSQL</span>
-            <span class="badge bg-secondary fs-6 fw-normal px-3 py-2">MySQL</span>
-            <span class="badge bg-secondary fs-6 fw-normal px-3 py-2">REST APIs</span>
-            <span class="badge bg-secondary fs-6 fw-normal px-3 py-2">Git &amp; GitHub</span>
-            <span class="badge bg-secondary fs-6 fw-normal px-3 py-2">Figma</span>
+        @for (s of skills; track s.group) {
+          <div class="skills">
+            <h3>{{ s.group }}</h3>
+            <ul class="chips">@for (i of s.items; track i) { <li>{{ i }}</li> }</ul>
           </div>
-        </div>
+        }
       </div>
     </div>
   </div>
