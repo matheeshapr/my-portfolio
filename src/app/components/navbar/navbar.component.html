@@ -1,28 +1,21 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+<nav class="navbar navbar-expand-md top">
   <div class="container">
-    <a class="navbar-brand fw-bold fs-4" href="#home">
-      <span class="text-primary">&lt;</span>Matheesha<span class="text-primary">/&gt;</span>
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-            aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="mainNavbar">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
-        <li class="nav-item">
-          <a class="nav-link" href="#home">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#about">About</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#projects">Projects</a>
-        </li>
-        <li class="nav-item">
-          <a class="btn btn-primary btn-sm px-3 ms-lg-2 mt-2 mt-lg-1" href="#contact">Contact Me</a>
-        </li>
-      </ul>
+    <div class="bar">
+      <a class="navbar-brand" href="#home"><span class="logo">MR</span>Matheesha</a>
+      <button class="navbar-toggler" type="button" (click)="open = !open"
+              aria-controls="menu" [attr.aria-expanded]="open" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="menu" class="collapse navbar-collapse" [class.show]="open">
+        <ul class="navbar-nav links mx-auto" (click)="open = false">
+          <li class="indicator" aria-hidden="true"></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        @if (site.resume) { <a class="btn btn-line me-md-2" [href]="site.resume" download>Resume</a> }
+        <a class="btn btn-main" href="#contact" (click)="open = false">Hire me</a>
+      </div>
     </div>
   </div>
 </nav>
