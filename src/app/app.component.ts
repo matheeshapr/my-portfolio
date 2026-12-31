@@ -43,8 +43,14 @@ export class AppComponent {
       destroyRef.onDestroy(initAnimations(root));
       // the 3D library is loaded separately so the page appears quickly
       let stop: (() => void) | undefined, gone = false;
-      import('./scene').then(m => { if (!gone) stop = m.initScene(root.querySelector<HTMLCanvasElement>('canvas.scene')!); });
-      destroyRef.onDestroy(() => { gone = true; stop?.(); });
+      const canvas = root.querySelector<HTMLCanvasElement>('canvas.shapes')!;
+      const near = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        import('./scene').then(m => { if (!gone) stop = m.initShapes(canvas); });
+      }, { rootMargin: '600px' });
+      near.observe(canvas);
+      destroyRef.onDestroy(() => { gone = true; near.disconnect(); stop?.(); });
     }));
   }
 }
