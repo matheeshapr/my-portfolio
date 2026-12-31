@@ -1,23 +1,15 @@
 <section id="home" class="hero">
-  <div class="pin">
-    <div class="stage">
-      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-      @for (i of icons; track i.name) {
-        <i class="float {{ i.cls }}" [style.--x]="i.x" [style.top.%]="i.y" [style.--k]="$index % 3 + 1" aria-hidden="true"></i>
-      }
-      <div class="who">
-        <img class="monogram face" [src]="site.photo" alt="Matheesha Rathnayake">
-      </div>
+  <h1 class="giant">Hi, I’m Matheesha</h1>
+  <div class="hero-stage">
+    <div class="hero-side left">
+      <span class="pill">Open for remote internships</span>
+      <p class="role"><span>Full-Stack</span><span>Developer</span></p>
+      <p>Turning complex ideas into fast, maintainable full-stack products.</p>
     </div>
-    <div class="intro">
-        <p class="status">Open for remote internships</p>
-        <h1><span>Matheesha Rathnayake</span>Full-Stack Developer</h1>
-        <p class="lede">I design and build secure, scalable full-stack applications using Java, Spring Boot, Angular, React and Node.js, with a focus on clean code and reliable REST APIs.</p>
-        <div class="d-flex flex-wrap gap-3 buttons">
-          <a href="#projects" class="btn btn-main">View projects</a>
-          @if (site.resume) { <a class="btn btn-line" [href]="site.resume" download>Download CV</a> }
-        </div>
+    <div class="portrait" data-magnet><img [src]="site.photo" alt="3D portrait of Matheesha Rathnayake" fetchpriority="high" width="708" height="900"></div>
+    <div class="hero-side right">
+      <a class="btn btn-main" href="#contact" data-magnet>Contact me</a>
+      <a class="work-link" href="#projects">See my work <i class="bi bi-arrow-down"></i></a>
     </div>
-    <p class="cue" aria-hidden="true">Scroll <i class="bi bi-chevron-down"></i></p>
   </div>
 </section>
