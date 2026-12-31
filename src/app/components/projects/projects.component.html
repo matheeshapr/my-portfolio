@@ -1,36 +1,34 @@
-<section id="projects">
+<section id="projects" class="projects">
   <div class="container">
-    <h2>Projects</h2>
-    <p class="lede mb-5">Full-stack applications I have built.</p>
-    <div class="row g-4">
-      @for (p of projects; track p.name) {
-        <div class="col-lg-6 card-col">
-          <article class="work">
-            <div class="shot"><img [src]="p.image" [alt]="p.name + ' preview'" width="1280" height="720"></div>
-            <h3>{{ p.name }}</h3>
-            <p class="type">{{ p.type }}</p>
-            <p class="text">{{ p.text }}</p>
-            <ul class="chips">@for (t of p.tech; track t) { <li>{{ t }}</li> }</ul>
-            <div class="d-flex gap-2 mt-3">
-              @for (l of p.links; track l.label) {
-                <a class="btn btn-line btn-sm" [href]="l.url" target="_blank" rel="noopener"><i class="bi bi-github me-2"></i>{{ l.label }}</a>
-              }
-            </div>
-          </article>
+    <h2 class="giant">Projects</h2>
+    <div class="stack">
+    @for (p of projects; track p.name) {
+      <article class="stack-card" [style.--n]="$index">
+        <header>
+          <b>0{{ $index + 1 }}</b>
+          <div class="title"><h3>{{ p.name }}</h3><small>{{ p.type }} · {{ p.tech.join(', ') }}</small></div>
+          <div class="links-out">
+            @for (l of p.links; track l.label) {
+              <a class="btn btn-line btn-sm" [href]="l.url" target="_blank" rel="noopener">{{ l.label }} <i class="bi bi-arrow-up-right"></i></a>
+            } @empty { <span class="private">Code not public yet</span> }
+          </div>
+        </header>
+        <div class="collage">
+          <img class="wide" [src]="p.image" [alt]="p.name + ' preview'" loading="lazy" decoding="async">
+          <img [src]="p.image.replace('.webp', '-1.webp')" [alt]="p.name + ' main screen'" loading="lazy" decoding="async">
+          <img [src]="p.image.replace('.webp', '-2.webp')" [alt]="p.name + ' second screen'" loading="lazy" decoding="async">
         </div>
-      }
+      </article>
+    }
     </div>
-    <h3 class="mt-5 mb-3">More projects</h3>
-    <div class="row g-3">
+    <div class="more">
+      <h3>More projects</h3>
       @for (o of others; track o.name) {
-        <div class="col-sm-6 col-lg-3">
-          <article class="mini">
-            <h4>{{ o.name }}</h4>
-            <p>{{ o.text }}</p>
-            <small>{{ o.tech }}</small>
-            @if (o.url) { <a [href]="o.url" target="_blank" rel="noopener">View code</a> }
-          </article>
-        </div>
+        <article class="more-row">
+          <h4>{{ o.name }}</h4>
+          <p>{{ o.text }}<small>{{ o.tech }}</small></p>
+          @if (o.url) { <a class="btn btn-line btn-sm" [href]="o.url" target="_blank" rel="noopener">View code <i class="bi bi-arrow-up-right"></i></a> }
+        </article>
       }
     </div>
   </div>
