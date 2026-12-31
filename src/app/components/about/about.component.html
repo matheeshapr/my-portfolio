@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <section id="about" class="mist">
   <div class="container">
     <div class="row gy-5 gx-lg-5">
@@ -18,7 +19,47 @@
             <ul class="chips">@for (i of s.items; track i) { <li>{{ i }}</li> }</ul>
           </div>
         }
+=======
+<section id="about" class="about">
+  <canvas class="shapes" aria-hidden="true"></canvas>
+  <div class="container">
+    <h2 class="giant">About me</h2>
+    <p class="reveal-text">@for (word of words; track $index) { <span>{{ word }} </span> }</p>
+    <div class="row g-4 mt-4">
+      <div class="col-lg-5">
+        <div class="about-card">
+          <dl class="facts">
+            <dt>Location</dt><dd>Colombo, Sri Lanka</dd>
+            <dt>Studying</dt><dd>Higher Diploma in Computer Engineering with Applied AI, ICET</dd>
+            <dt>Certifications (LinkedIn)</dt><dd>Software Testing Foundations<br>Python for Automation<br>AI for Software Testers<br>UX Design Portfolio</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="about-card">
+          @for (s of skills; track s.group) {
+            <div class="skills">
+              <h3>{{ s.group }}</h3>
+              <ul class="chips">@for (i of s.items; track i) { <li>{{ i }}</li> }</ul>
+            </div>
+          }
+        </div>
+>>>>>>> 9f32e8a (refactor About component; update HTML structure and add skills data for improved presentation)
       </div>
     </div>
   </div>
 </section>
+<<<<<<< HEAD
+=======
+<section class="sheet">
+  <div class="container">
+    <h2 class="giant">What I do</h2>
+    @for (s of services; track s[0]) {
+      <div class="service">
+        <b>0{{ $index + 1 }}</b>
+        <div><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></div>
+      </div>
+    }
+  </div>
+</section>
+>>>>>>> 9f32e8a (refactor About component; update HTML structure and add skills data for improved presentation)
