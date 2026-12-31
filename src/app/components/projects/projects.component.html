@@ -13,6 +13,11 @@
             } @empty { <span class="private">Code not public yet</span> }
           </div>
         </header>
+        <dl class="case">
+          <div><dt>Problem</dt><dd>{{ p.problem }}</dd></div>
+          <div><dt>My contribution</dt><dd>{{ p.role }}</dd></div>
+          <div><dt>Challenge solved</dt><dd>{{ p.challenge }}</dd></div>
+        </dl>
         <div class="collage">
           <img class="wide" [src]="p.image" [alt]="p.name + ' preview'" loading="lazy" decoding="async">
           <img [src]="p.image.replace('.webp', '-1.webp')" [alt]="p.name + ' main screen'" loading="lazy" decoding="async">
