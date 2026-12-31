@@ -9,41 +9,53 @@ export function initAnimations(root: HTMLElement): () => void {
   const all = <T extends Element = HTMLElement>(s: string) => Array.from(root.querySelectorAll<T & HTMLElement>(s));
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const pin = root.querySelector<HTMLElement>('.pin')!;
-    const icons = all('.float');
+    gsap.timeline({ defaults: { ease: 'power4.out', duration: 1.1 } })
+      .from('.hero .giant', { yPercent: 70, opacity: 0 })
+      .from('.portrait img', { yPercent: 40, scale: 0.7, opacity: 0 }, '-=0.8')
+      .from('.hero-side > *, .top', { y: 40, opacity: 0, stagger: 0.1 }, '-=0.7');
 
-    // 1. Opening: photo first, rings draw out, then icons burst from behind it
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .from('.top', { yPercent: -100, duration: 0.7 })
-      .from('.who > *', { y: 120, opacity: 0, scale: 0.85, duration: 1.1 }, '<0.1')
-      .from('.ring', { scale: 0.2, opacity: 0, duration: 1.4, stagger: 0.15 }, '-=0.8')
-      .from(icons, {
-        x: (_, el: HTMLElement) => pin.clientWidth / 2 - el.offsetLeft,
-        y: (_, el: HTMLElement) => pin.clientHeight / 2 - el.offsetTop,
-        scale: 0, rotation: -180, opacity: 0, duration: 1.2,
-        ease: 'back.out(1.4)', stagger: { each: 0.06, from: 'random' }
-      }, '-=1.1');
+    // the About text lights up word by word
+    gsap.from('.reveal-text span', { opacity: 0.12, stagger: 0.1, ease: 'none',
+      scrollTrigger: { trigger: '.reveal-text', start: 'top 85%', end: 'top 35%', scrub: true } });
 
-    // 2. Endless motion
-    icons.forEach((el, i) => gsap.to(el, {
-      yPercent: i % 2 ? 45 : -45, rotation: i % 2 ? 9 : -9,
-      duration: 2.2 + (i % 4) * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.8
-    }));
-    all('.ring').forEach((el, i) => gsap.to(el, {
-      rotation: i % 2 ? -360 : 360, duration: 30 + i * 14, ease: 'none', repeat: -1
-    }));
+    all('section:not(.hero) h2.giant, .skills, .service, .more-row').forEach(el => gsap.from(el, {
+      y: 70, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
 
-    // 3. Scroll: photo glides left, heading assembles line by line
-    gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1 } })
-      .fromTo(pin, { '--p': 0 }, { '--p': 1, duration: 1, ease: 'power2.inOut' })
-      .from('.intro > *, .hero h1 > *', { x: 140, opacity: 0, stagger: 0.08, duration: 0.5 }, 0.3);
+    // the outlined "Projects" title fills in as you scroll
+    gsap.fromTo('.projects h2.giant', { color: 'rgba(255,255,255,0)' }, { color: '#fff', ease: 'none',
+      scrollTrigger: { trigger: '.projects', start: 'top 80%', end: 'top 20%', scrub: true } });
 
+    // each project card shrinks back as the next one stacks on top
+    const cards = all('.stack-card');
+    // a card dims only once the next one actually starts to cover it
+    if (matchMedia('(min-width: 769px) and (min-height: 621px)').matches) cards.slice(0, -1).forEach((card, i) => gsap.to(card, { scale: 0.95, filter: 'brightness(0.7)', ease: 'none',
+      scrollTrigger: { trigger: cards[i + 1], start: () => `top ${parseFloat(getComputedStyle(card).top) + card.offsetHeight}px`,
+        end: () => `top ${parseFloat(getComputedStyle(cards[i + 1]).top)}px`, scrub: true, invalidateOnRefresh: true } }));
 
-    // sections fade up once as they come into view
-    root.querySelectorAll('section:not(.hero) h2, .skills, .card-col, .mini').forEach(el => gsap.from(el, {
-      y: 30, opacity: 0, duration: 0.6, ease: 'power2.out',
-      scrollTrigger: { trigger: el, start: 'top 92%', once: true }
-    }));
+    gsap.from('.blocks i', { y: 90, rotation: 180, stagger: 0.07, ease: 'back.out(2)',
+      scrollTrigger: { trigger: 'footer', start: 'top 80%' } });
+
+    // the photo and main button lean towards the mouse
+    const magnets = all('[data-magnet]').map(el => [el, gsap.quickTo(el, 'x', { duration: 0.6 }), gsap.quickTo(el, 'y', { duration: 0.6 })] as const);
+    const pull = (e: PointerEvent) => magnets.forEach(([el, x, y]) => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const near = Math.hypot(dx, dy) < r.width;
+      x(near ? dx * 0.18 : 0); y(near ? dy * 0.18 : 0);
+    });
+    // the head turns to look towards the mouse
+    const face = root.querySelector('.portrait img')!;
+    gsap.set(face, { transformPerspective: 900 });
+    const turnY = gsap.quickTo(face, 'rotationY', { duration: 0.5 }), turnX = gsap.quickTo(face, 'rotationX', { duration: 0.5 });
+    const roll = gsap.quickTo(face, 'rotation', { duration: 0.7 });
+    const look = (e: PointerEvent) => {
+      const dx = e.clientX / innerWidth - 0.5, dy = e.clientY / innerHeight - 0.5;
+      turnY(dx * 34); turnX(dy * -22); roll(dx * 5);
+    };
+    if (matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', pull);
+      window.addEventListener('pointermove', look);
+    }
 
     // cursor: a dot that follows the mouse and a ring that trails behind (mouse only)
     let removeCursor = () => {};
@@ -56,7 +68,7 @@ export function initAnimations(root: HTMLElement): () => void {
       const html = document.documentElement;
       const move = (e: PointerEvent) => {
         html.classList.add('cursor-on');
-        html.classList.toggle('cursor-hover', !!(e.target as Element).closest('a, button, .work'));
+        html.classList.toggle('cursor-hover', !!(e.target as Element).closest('a, button, .stack-card'));
         dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
       };
       window.addEventListener('pointermove', move);
@@ -67,7 +79,7 @@ export function initAnimations(root: HTMLElement): () => void {
     }
 
     gsap.to('.progress-line', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
-    return () => removeCursor();
+    return () => { removeCursor(); window.removeEventListener('pointermove', pull); window.removeEventListener('pointermove', look); };
   });
 
   // Highlight the current section in the navbar (works with reduced motion too)
